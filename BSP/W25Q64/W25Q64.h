@@ -21,7 +21,6 @@ uint8_t W25Q64_Read_Data(uint32_t address, uint8_t* dataArray, uint32_t count);
 
 
 
-void W25Q64_Saved_Current_DateTime(void);
-void W25Q64_RestoreDateTime(void);
+
 
 #endif //INC_10_WATCH_W25Q64_H

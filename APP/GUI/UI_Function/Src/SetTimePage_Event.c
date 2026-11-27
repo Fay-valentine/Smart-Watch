@@ -4,6 +4,7 @@
 
 #include "../Inc/SetTimePage_Event.h"
 
+#include "Flash_Store.h"
 #include "HardWare_DataAccess.h"
 #include "HomePage_RTC.h"
 #include "lvgl.h"
@@ -41,7 +42,7 @@ void ui_event_SetTimePage_cb(lv_event_t* e)
     HWInterface.RealTimeClock.SetTime(set_hour, set_minute,0);
 
     //把时间保存到W25Q64
-    HWInterface.W25Q64.Saved_Current_DateTime();
+    W25Q64_Saved_Current_DateTime();
 
     Page_Back();//设置完成后退出页面
 }

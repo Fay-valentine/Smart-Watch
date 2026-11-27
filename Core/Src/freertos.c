@@ -150,16 +150,6 @@ osSemaphoreId_t SerialBinarySemHandle;
 const osSemaphoreAttr_t SerialBinarySem_attributes = {
   .name = "SerialBinarySem"
 };
-/* Definitions for SPI2_tx_BinarySem */
-osSemaphoreId_t SPI2_tx_BinarySemHandle;
-const osSemaphoreAttr_t SPI2_tx_BinarySem_attributes = {
-  .name = "SPI2_tx_BinarySem"
-};
-/* Definitions for SPI2_rx_BinarySem */
-osSemaphoreId_t SPI2_rx_BinarySemHandle;
-const osSemaphoreAttr_t SPI2_rx_BinarySem_attributes = {
-  .name = "SPI2_rx_BinarySem"
-};
 /* Definitions for BootEvent */
 osEventFlagsId_t BootEventHandle;
 const osEventFlagsAttr_t BootEvent_attributes = {
@@ -224,12 +214,6 @@ void MX_FREERTOS_Init(void) {
   /* Create the semaphores(s) */
   /* creation of SerialBinarySem */
   SerialBinarySemHandle = osSemaphoreNew(1, 0, &SerialBinarySem_attributes);
-
-  /* creation of SPI2_tx_BinarySem */
-  SPI2_tx_BinarySemHandle = osSemaphoreNew(1, 1, &SPI2_tx_BinarySem_attributes);
-
-  /* creation of SPI2_rx_BinarySem */
-  SPI2_rx_BinarySemHandle = osSemaphoreNew(1, 1, &SPI2_rx_BinarySem_attributes);
 
   /* USER CODE BEGIN RTOS_SEMAPHORES */
   /* add semaphores, ... */

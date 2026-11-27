@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "cmsis_os2.h"
+#include "Flash_Store.h"
 #include "HardwareInitTask.h"
 #include "HardWare_DataAccess.h"
 #include "MessagePage_Event.h"

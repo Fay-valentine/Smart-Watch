@@ -78,7 +78,8 @@ void Serial_Printf(const char* fmt, ...)
         len = sizeof(buf) - 1;  // 截断保护
     }
 
-    //因为上一次如果超时/Abort，可能已经留下了一个迟到的信号量。先非阻塞地取一次，保证本次等待等到的是本次 DMA 的完成信号，而不是上一次的残留。
+    //因为上一次如果超时/Abort，超时指osSemaphoreAcquire(SerialBinarySemHandle,SERIAL_TX_WAIT_MS)等待超时
+    //先非阻塞地取一次，保证本次等待等到的是本次 DMA 的完成信号，而不是上一次的残留。
     osSemaphoreAcquire(SerialBinarySemHandle, 0);
 
     //进行DMA发送

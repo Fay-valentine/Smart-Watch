@@ -5,6 +5,7 @@
 #include "Serial_Command.h"
 
 #include <string.h>
+#include "Flash_Store.h"
 #include "HardWare_DataAccess.h"
 #include "Serial.h"
 
@@ -31,7 +32,7 @@ Command_t cmd_table[]=
 
 void cmd_reset_datetime_region(char* cmd)
 {
-    if (HWInterface.W25Q64.Log_Reset_Region(W25Q64_REGION_DATETIME))
+    if (W25Q64_Log_Reset_Region(W25Q64_REGION_DATETIME))
     {
         Serial_Printf("Reset datetime region success\r\n");
     }
@@ -43,7 +44,7 @@ void cmd_reset_datetime_region(char* cmd)
 
 void cmd_reset_msg_inbox_region(char* cmd)
 {
-    if (HWInterface.W25Q64.Log_Reset_Region(W25Q64_REGION_MSG_INBOX))
+    if (W25Q64_Log_Reset_Region(W25Q64_REGION_MSG_INBOX))
     {
         Serial_Printf("Reset msg inbox region success\r\n");
     }

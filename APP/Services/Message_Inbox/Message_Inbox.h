@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "cmsis_os2.h"
 
-#define MSG_MAX_SIZE        256 //消息最大长度 256字节
+#define MSG_MAX_SIZE        (256-8) //消息最大长度 256-8 字节(减去了slot的帧头8个字节)
 #define MSG_WINDOWS_NUM     5   //5个消息窗口
 #define MSG_QUEUE_SIZE      10  //消息队列大小 最多存10条消息
 

@@ -37,10 +37,6 @@ void HomePage_RTC_ForceFresh(void)
  */
 void HomePage_RTC_Start(void)
 {
-    //使用哨兵，每次初始化首页，都对时间日期进行重绘
-    //防止缓存的时间，日期value和RTC的相同（不会进行修改），而首页时间日期又被重建为写死的值
-    // 哨兵：与任何合法时/分/月/日(≤59/≤31)都不等
-    HomePage_RTC_ForceFresh();
     if (HomePage_RTC_Timer==NULL)
     {
         HomePage_RTC_Timer=lv_timer_create(HomePage_RTC_Fresh_cb,500, NULL);

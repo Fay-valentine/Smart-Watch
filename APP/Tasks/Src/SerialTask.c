@@ -74,7 +74,10 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
         {
             //将接收到的消息拷贝到消息收件箱中
             MessagePage_Inbox_CopyMsgFromISR(&message_page_inbox,g_uart1_rxBuf,Size);
+
+            //拷贝命令
             SerialCommand_CopyFromISR(g_uart1_rxBuf,Size);
+
             //重新开启DMA接收，并关闭DMA接收过半中断
             HAL_UARTEx_ReceiveToIdle_DMA(&huart1, (uint8_t*)g_uart1_rxBuf, sizeof(g_uart1_rxBuf));
             __HAL_DMA_DISABLE_IT(&hdma_usart1_rx, DMA_IT_HT);

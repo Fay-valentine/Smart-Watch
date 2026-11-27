@@ -20,15 +20,15 @@ typedef struct
     uint16_t region;
     uint32_t sector_addr;
     uint16_t slot_size;    // 必须整除256：8/16/32/64/128/256，槽才不跨页
-    uint16_t slot_count;   // =4096/slot_size
+    uint16_t slot_count;   // 该region中slot的数量=4096/slot_size
     uint16_t slot_idx;    // 写指针，上电扫描重建
-    uint16_t last_valid_idx;   // 最后一条有效记录的槽号；0xFFFF=一条都没有
+    uint16_t last_valid_idx;   // 最后一条有效记录的槽号；0xFFFF=一条都没有，代表无有效数据
     uint16_t seq;//1,2,3...
 } W25Q64_Log_t;
 
 static W25Q64_Log_t logs[] = {
-    { W25Q64_REGION_DATETIME,  0x001000, 16, 4096/16, 0, 0xFFFF, 1 },
-    { W25Q64_REGION_MSG_INBOX, 0x002000, MSG_MAX_SIZE,  4096/MSG_MAX_SIZE, 0, 0xFFFF, 1 },
+    { W25Q64_REGION_DATETIME,  W25Q64_DATETIME_REGION_ADDR, 16, 4096/16, 0, 0xFFFF, 1 },
+    { W25Q64_REGION_MSG_INBOX, W25Q64_MESSAGE_REGION_ADDR, MSG_MAX_SIZE,  4096/MSG_MAX_SIZE, 0, 0xFFFF, 1 },
 };
 
 /* 帧头结构体：只在 RAM 里用，不代表 Flash 布局 */
@@ -47,9 +47,7 @@ typedef struct// 纯数据，帧头帧尾都归日志层管
 } DateTimeData_t;
 
 /**
- * @brief
- * @param slot
- * @param hdr
+ * @brief 解码slot中的帧头
  */
 static void frame_hdr_decode(const uint8_t *slot, W25Q64_Log_Frame_Hdr_t *hdr)
 {
@@ -157,13 +155,13 @@ static uint8_t Log_Init_oneRegion(W25Q64_Log_t* L)
     //1.遍历扇区的每一个槽,找到最新的有效数据位置（要防止两条有效数据间有无效数据，导致写指针停在中间，所以要先遍历整个扇区）
     for (int i=0;i<L->slot_count;++i)
     {
-        if (!W25Q64_Read_Data(L->sector_addr+i*L->slot_size,slot,L->slot_size ))//读取slot
+        if (!W25Q64_Read_Data(L->sector_addr+i * L->slot_size,slot,L->slot_size ))//读取slot
         {
             return 0;
         }
 
         W25Q64_Log_Frame_Hdr_t hdr;
-        frame_hdr_decode(slot, &hdr);//包装帧头，以便操作
+        frame_hdr_decode(slot, &hdr);//获取帧头
 
         if (!slot_is_empty(slot,L->slot_size))//扇区被写过
         {
@@ -413,7 +411,7 @@ uint8_t W25Q64_Log_Foreach_Read(uint16_t region,W25Q64_Log_Foreach_Read_cb cb,vo
         W25Q64_Log_Frame_Hdr_t hdr;
         frame_hdr_decode(slot,&hdr);
 
-        //调用回调函数，由 回调函数 控制遍历是否结束
+        //调用回调函数读取slot，由 回调函数 控制遍历是否结束
         if (cb(slot+W25Q64_LOG_FRAME_HDR_SIZE,hdr.len,arg)==0)
         {
             break;
@@ -501,3 +499,5 @@ void W25Q64_RestoreDateTime(void)
         Serial_Printf("[W25Q64] no valid time in flash, use default RTC\r\n");
     }
 }
+
+

@@ -81,4 +81,5 @@ void IdleTimerCallback(void *argument)
 void Idle_Monitor_Set_LightOff_Time(const uint16_t lightOff_time_100ms)
 {
     ui_lightOff_value=lightOff_time_100ms;
+    ui_sleep_value=lightOff_time_100ms+100;
 }

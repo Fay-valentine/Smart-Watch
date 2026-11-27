@@ -61,9 +61,27 @@ set(SYSTEM_SOURCES
         System/delay.c
 )
 
+set(LVGL_PORT_SOURCES
+        Middlewares/Third_Party/LVGL/Port/lv_port_disp.c
+        Middlewares/Third_Party/LVGL/Port/lv_port_indev.c
+)
+
+set(LVGL_SRC_DIRS
+        Middlewares/Third_Party/LVGL/src
+)
+
+set(LVGL_SRC_SOURCES "")
+foreach(_d ${LVGL_SRC_DIRS})
+    file(GLOB_RECURSE _tmp CONFIGURE_DEPENDS
+            ${CMAKE_CURRENT_SOURCE_DIR}/${_d}/*.c)
+    list(APPEND LVGL_SRC_SOURCES ${_tmp})
+endforeach()
+
 set(GUI_SRC_DIRS
         APP/GUI/ui_set
 )
+
+
 
 set(GUI_SOURCES "")
 foreach(_d ${GUI_SRC_DIRS})
@@ -114,22 +132,6 @@ set(APP_SERVICES_SOURCES
         APP/Services/Serial_Command/Serial_Command.c
 )
 
-set(LVGL_PORT_SOURCES
-        LVGL/Port/lv_port_disp.c
-        LVGL/Port/lv_port_indev.c
-)
-
-set(LVGL_SRC_DIRS
-        LVGL/src
-)
-
-set(LVGL_SRC_SOURCES "")
-foreach(_d ${LVGL_SRC_DIRS})
-    file(GLOB_RECURSE _tmp CONFIGURE_DEPENDS
-            ${CMAKE_CURRENT_SOURCE_DIR}/${_d}/*.c)
-    list(APPEND LVGL_SRC_SOURCES ${_tmp})
-endforeach()
-
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
@@ -168,9 +170,9 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
         APP/GUI/UI_Function/Inc
         APP/GUI/ui_set
         Mid_Function
-        LVGL
-        LVGL/Port
-        LVGL/src
+        Middlewares/Third_Party/LVGL
+        Middlewares/Third_Party/LVGL/Port
+        Middlewares/Third_Party/LVGL/src
 )
 
 # Add project symbols (macros)

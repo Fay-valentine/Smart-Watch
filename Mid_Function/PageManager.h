@@ -7,7 +7,7 @@
 #define PAGE_STACK_EMPTY    ((int8_t)-1)
 
 //为什么page_obj用二级指针，因为一开始lv_obj_t* pageObj还没有指向具体的页面对象，为NULL，后面分配了，指针变量就会变，后续就可能访问不到了
-//使用二级指针，就能保证一直可以访问，因为指针变量的地址不变
+//使用二级指针，就能保证一直可以访问，因为lv_obj_t* pageObj的地址不变
 typedef struct
 {
     void (*init)(void);

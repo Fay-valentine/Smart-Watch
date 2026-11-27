@@ -29,13 +29,13 @@ void StartSleepTask(void *argument)
     {
         osThreadFlagsWait(SLEEP_ENTRY_FLAG, osFlagsWaitAny, osWaitForever);
 
-        //sleep:
+        //sleep
         IdleTimerCount_100ms = 0;//防止累加到超过熄屏阈值，失去熄屏功能
-        /*-------------------------------关闭外设-------------------------------*/
+        /*-------------------------------关闭外设和模块-------------------------------*/
         //sensors
 
         //usart
-        HAL_UART_AbortReceive(&huart1);   //先关闭接收，否则会卡死
+        HAL_UART_AbortReceive(&huart1);   //先关闭接收，否则直接调用HAL_UART_MspDeInit(&huart1);会导致串口卡死
         HAL_UART_MspDeInit(&huart1);
         //LCD
         LCD_RES_Clr();//LCD 复位脚拉低，让屏幕驱动 IC 保持复位状态（不刷新、不发光）
@@ -51,9 +51,10 @@ void StartSleepTask(void *argument)
 
         do
         {
-            //Systicks
+            //Systicks(关闭1ms Systick产生中断。只关中断，不关计数器。SysTick 继续数，但数到 0 不再触发中断)
             CLEAR_BIT(SysTick->CTRL, SysTick_CTRL_TICKINT_Msk);
             g_key1_flag = 0;
+
             //enter stop mode
             //所有代码停止，等待中断唤醒
             HAL_PWR_EnterSTOPMode(PWR_MAINREGULATOR_ON,PWR_STOPENTRY_WFI);

@@ -34,6 +34,7 @@ void StartMsgInboxTask(void *argument)
     /* Infinite loop */
     for(;;)
     {
+        //将 消息队列的串口消息 放入 消息收件箱中
         new_msg_count=MessagePage_Inbox_MsgQueue_To_MsgInbox(&message_page_inbox);
         if (new_msg_count!=0)
         {
